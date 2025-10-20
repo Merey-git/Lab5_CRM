@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Назначить операторов</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="text-center text-primary mb-3">Назначить операторов</h2>
+
+            <p><b>Клиент:</b> <span th:text="${request.userName}"></span></p>
+            <p><b>Курс:</b> <span th:text="${request.course.name}"></span></p>
+
+            <form th:action="@{'/assign/' + ${request.id}}" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Выберите операторов:</label>
+                    <div th:each="op : ${operators}" class="form-check">
+                        <input class="form-check-input" type="checkbox" name="operatorIds" th:value="${op.id}">
+                        <label class="form-check-label" th:text="${op.name + ' ' + op.surname + ' (' + op.department + ')'}"></label>
+                    </div>
+                </div>
+
+                <button class="btn btn-success">Назначить</button>
+                <a href="/" class="btn btn-secondary">Отмена</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
